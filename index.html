@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wolds Furniture – Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Poppins:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================
+   GLOBAL DESIGN TOKENS  →  Shopify: snippets/theme-tokens.liquid
+   Every value below is referenced by name elsewhere. Brand
+   colours alias the wireframe palette so they swap in one place.
+   ========================================================== */
+:root{
+  color-scheme: light;
+
+  /* Palette (wireframe) */
+  --c-white:      #ffffff;
+  --c-black:      #111111;
+  --c-grey-50:    #f6f6f4;   /* subtle backgrounds */
+  --c-grey-100:   #ececea;   /* placeholders, panels */
+  --c-grey-200:   #e1e1de;   /* lines, dividers, borders */
+  --c-grey-600:   #5c5c58;   /* secondary text (6.6:1 on white) */
+
+  /* Brand slots – swap these later */
+  --brand-primary:   var(--c-black);
+  --brand-secondary: var(--c-grey-600);
+  --brand-accent:    var(--c-black);
+  --brand-surface:   var(--c-grey-50);
+
+  /* Semantic colours (use these in sections) */
+  --color-bg:          var(--c-white);
+  --color-text:        var(--c-black);
+  --color-text-muted:  var(--c-grey-600);
+  --color-line:        var(--c-grey-200);
+  --color-surface:     var(--brand-surface);
+  --color-placeholder: var(--c-grey-100);
+  --color-btn-bg:      var(--brand-primary);
+  --color-btn-text:    var(--c-white);
+  --color-focus:       var(--c-black);
+
+  /* Fonts */
+  --font-eyebrow: "Cinzel", "Times New Roman", serif;
+  --font-body:    "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Weights */
+  --fw-thin:    200;
+  --fw-light:   300;
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semibold: 600;
+
+  /* Type scale */
+  --fs-xs:      0.75rem;                          /* 12 – badges, small labels */
+  --fs-eyebrow: 0.875rem;                         /* 14 – eyebrows */
+  --fs-sm:      0.8125rem;                        /* 13 – lower nav */
+  --fs-base:    0.875rem;                         /* 14 – top nav, buttons */
+  --fs-body:    1rem;                             /* 16 – body */
+  --fs-intro:   clamp(1rem, 0.9rem + 0.35vw, 1.1875rem);   /* 16–19 */
+  --fs-h4:      1.3125rem;                        /* 21 – hero H1 */
+  --fs-h3:      clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+  --fs-h2:      clamp(1.625rem, 1rem + 2.2vw, 3.125rem);   /* 26–50 */
+  --fs-display: clamp(2.75rem, 1.6rem + 4.5vw, 6rem);
+
+  --lh-tight: 1.08;
+  --lh-snug:  1.3;
+  --lh-body:  1.65;
+  --ls-eyebrow: 0.2em;
+  --ls-nav:     0.02em;
+  --ls-caps:    0.08em;   /* uppercase UI text */
+
+  /* Spacing scale */
+  --space-2xs: 4px;
+  --space-xs:  8px;
+  --space-sm:  12px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+  --space-5xl: 128px;
+
+  /* Layout */
+  --site-max:   1920px;
+  --gutter:     50px;          /* white border around everything */
+  --text-max:   46ch;
+
+  /* Radius */
+  --radius-sm:   4px;
+  --radius-md:   8px;          /* images, feature boxes */
+  --radius-pill: 999px;        /* buttons */
+
+  /* Lines */
+  --border-w: 1px;
+
+  /* Header */
+  --logo-h:          60px;
+  --logo-h-scrolled: 44px;
+  --header-top-pad:  12px;
+  --header-sub-h:    52px;
+  --header-h: calc(var(--logo-h) + var(--header-top-pad) * 2 + var(--header-sub-h) + var(--border-w));
+
+  /* Motion */
+  --ease-out:  cubic-bezier(.22,.61,.36,1);
+  --dur-fast:  200ms;
+  --dur-base:  400ms;
+  --dur-slow:  1200ms;
+
+  /* Layers */
+  --z-header: 100;
+  --z-menu:   90;
+}
+
+@media (max-width: 1279px){
+  :root{
+    --logo-h: 44px;
+    --logo-h-scrolled: 38px;
+    --header-top-pad: 12px;
+    --header-sub-h: 0px;
+    --header-h: calc(var(--logo-h) + var(--header-top-pad) * 2);
+    --gutter: 24px;
+  }
+}
+@media (max-width: 599px){
+  :root{ --gutter: 16px; }
+}
+
+/* ==========================================================
+   BASE
+   ========================================================== */
+*,*::before,*::after{ box-sizing: border-box; }
+html{ -webkit-text-size-adjust: 100%; scroll-padding-top: var(--header-h); }
+body{
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-weight: var(--fw-light);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  padding-top: var(--header-h);
+  overflow-x: clip;
+}
+body.menu-open{ overflow: hidden; }
+img{ display: block; max-width: 100%; height: auto; }
+a{ color: inherit; }
+:focus-visible{ outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: var(--radius-sm); }
+.visually-hidden{ position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link{
+  position: absolute; left: var(--gutter); top: -100px; z-index: calc(var(--z-header) + 1);
+  background: var(--color-btn-bg); color: var(--color-btn-text);
+  padding: var(--space-sm) var(--space-lg); border-radius: var(--radius-pill);
+  font-size: var(--fs-base); text-decoration: none;
+}
+.skip-link:focus{ top: var(--space-sm); }
+.page-width{ max-width: var(--site-max); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* Shared: eyebrow + pill button (→ snippets) */
+.eyebrow{
+  font-family: var(--font-eyebrow);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  line-height: var(--lh-snug);
+  margin: 0;
+}
+.btn{
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-sm);
+  min-height: 48px; padding: 0 var(--space-xl);
+  border-radius: var(--radius-pill);
+  border: var(--border-w) solid var(--color-btn-bg);
+  background: var(--color-btn-bg); color: var(--color-btn-text);
+  font: var(--fw-regular) var(--fs-base)/1 var(--font-body);
+  letter-spacing: var(--ls-nav);
+  text-decoration: none; cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.btn svg{ width: 16px; height: 16px; transition: transform var(--dur-base) var(--ease-out); }
+.btn:hover{ background: transparent; color: var(--color-btn-bg); }
+.btn:hover svg{ transform: translateX(4px); }
+
+/* ==========================================================
+   SECTION: HEADER  →  sections/header.liquid
+   ========================================================== */
+.site-header{
+  position: fixed; inset: 0 0 auto 0; z-index: var(--z-header);
+  background: var(--color-bg);
+  transition: box-shadow var(--dur-base) var(--ease-out);
+}
+.site-header.is-scrolled{ box-shadow: 0 var(--border-w) 0 var(--color-line); }
+
+.site-header__top{
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-xl);
+  padding-block: var(--header-top-pad);
+  transition: padding var(--dur-base) var(--ease-out);
+}
+.site-header__logo{ display: inline-flex; flex: none; text-decoration: none; }
+.site-header__logo img{
+  height: var(--logo-h); width: auto;
+  transition: height var(--dur-base) var(--ease-out);
+}
+.site-header.is-scrolled .site-header__logo img{ height: var(--logo-h-scrolled); }
+.site-header.is-scrolled .site-header__top{ padding-block: calc(var(--header-top-pad) * 0.5 + (var(--logo-h) - var(--logo-h-scrolled)) * 0.5); }
+
+.site-header__utility{ display: flex; align-items: center; gap: var(--space-xl); }
+.site-header__links{ display: flex; gap: var(--space-xl); list-style: none; margin: 0; padding: 0; }
+
+.site-header__link{
+  position: relative; display: inline-flex; align-items: center; min-height: 44px;
+  font-size: var(--fs-sm); font-weight: var(--fw-regular); letter-spacing: var(--ls-nav);
+  text-decoration: none; white-space: nowrap;
+}
+.site-header__link::after{
+  content: ""; position: absolute; left: 0; right: 0; bottom: 10px; height: var(--border-w);
+  background: currentColor; transform: scaleX(0); transform-origin: right;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.site-header__link:hover::after,
+.site-header__link[aria-current="page"]::after{ transform: scaleX(1); transform-origin: left; }
+
+.site-header__icon-btn{
+  position: relative; display: inline-grid; place-items: center;
+  width: 44px; height: 44px; margin-inline: -10px;
+  background: none; border: 0; padding: 0; color: inherit; cursor: pointer; text-decoration: none;
+  border-radius: var(--radius-pill);
+}
+.site-header__icon-btn svg{ width: 22px; height: 22px; }
+.site-header__count{
+  position: absolute; top: 6px; right: 4px;
+  min-width: 18px; height: 18px; padding: 0 5px;
+  display: grid; place-items: center;
+  background: var(--brand-primary); color: var(--c-white);
+  border-radius: var(--radius-pill);
+  font-size: 10px; font-weight: var(--fw-medium); line-height: 1;
+}
+
+.site-header__sub{ border-top: var(--border-w) solid var(--color-line); }
+.site-header__sub-inner{
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-xl);
+  height: var(--header-sub-h);
+}
+.site-header__cats{ display: flex; flex-wrap: nowrap; gap: clamp(var(--space-md), 1.6vw, var(--space-xl)); list-style: none; margin: 0; padding: 0; }
+.site-header__cats .site-header__link{ font-size: var(--fs-base); text-transform: uppercase; letter-spacing: var(--ls-caps); color: var(--color-text); }
+.site-header__phone{
+  display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px;
+  font-size: var(--fs-base); font-weight: var(--fw-regular); letter-spacing: var(--ls-nav);
+  text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.site-header__phone svg{ width: 16px; height: 16px; }
+
+.site-header__mobile-only{ display: none; }
+.menu-close-icon,
+[aria-expanded="true"] .menu-open-icon{ display: none; }
+[aria-expanded="true"] .menu-close-icon{ display: inline; }
+
+/* Mobile menu panel */
+.mobile-menu{
+  position: fixed; inset: var(--header-h) 0 0 0; z-index: var(--z-menu);
+  background: var(--color-bg);
+  border-top: var(--border-w) solid var(--color-line);
+  overflow-y: auto; overscroll-behavior: contain;
+  opacity: 0; visibility: hidden; transform: translateY(-8px);
+  transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base);
+}
+.mobile-menu.is-open{ opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.mobile-menu__inner{ padding-block: var(--space-xl) var(--space-3xl); display: grid; gap: var(--space-2xl); }
+.mobile-menu__label{ color: var(--color-text-muted); margin-bottom: var(--space-md); }
+.mobile-menu__list{ list-style: none; margin: 0; padding: 0; }
+.mobile-menu__list a{
+  display: flex; align-items: center; min-height: 48px;
+  border-bottom: var(--border-w) solid var(--color-line);
+  text-decoration: none; font-size: var(--fs-h3); font-weight: var(--fw-light); line-height: var(--lh-snug);
+}
+.mobile-menu__list--small a{ font-size: var(--fs-body); font-weight: var(--fw-regular); min-height: 44px; }
+.mobile-menu .site-header__phone{ font-size: var(--fs-body); }
+
+@media (max-width: 1279px){
+  .site-header__links,
+  .site-header__sub{ display: none; }
+  .site-header__mobile-only{ display: inline-grid; }
+  .site-header__utility{ gap: var(--space-lg); }
+}
+@media (min-width: 1280px){
+  .mobile-menu{ display: none; }
+}
+
+/* ==========================================================
+   SECTION: HOME HERO  →  sections/hero.liquid
+   ========================================================== */
+.hero{ padding-bottom: var(--gutter); }
+.hero__frame{
+  --hero-text: var(--c-white);
+  --hero-overlay: 0.6;                      /* section setting, 0–0.6 */
+  position: relative; overflow: hidden;
+  height: calc(100vh - var(--header-h) - var(--gutter));
+  height: calc(100svh - var(--header-h) - var(--gutter));
+  min-height: 520px;
+  border-radius: var(--radius-sm);
+  background: var(--color-placeholder);
+  display: flex; align-items: center;
+}
+.hero__media{ position: absolute; inset: 0; margin: 0; }
+.hero__media img{
+  width: 100%; height: 100%; object-fit: cover; object-position: center center;
+  transform: scale(1.04);
+  animation: hero-settle var(--dur-slow) var(--ease-out) forwards;
+}
+/* Overlay keeps light text readable; strength is a section setting */
+.hero__frame::after{
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to right, rgb(0 0 0 / var(--hero-overlay)) 0%, rgb(0 0 0 / calc(var(--hero-overlay) * 0.55)) 40%, rgb(0 0 0 / calc(var(--hero-overlay) * 0.15)) 70%, transparent 100%);
+}
+.hero__content{
+  position: relative; z-index: 1; width: 100%;
+  padding: var(--space-2xl) var(--gutter);    /* left matches the 50px site gutter */
+  display: grid; justify-items: start; gap: var(--space-lg);
+  color: var(--hero-text);
+}
+.hero__heading{
+  margin: 0; max-width: 20ch;
+  font-size: var(--fs-h2); font-weight: var(--fw-light); line-height: var(--lh-tight);
+  letter-spacing: -0.01em; text-wrap: balance;
+}
+.hero__actions{ margin-top: var(--space-xs); }
+
+/* Light pill for use on photography */
+.btn--light{ --color-btn-bg: var(--c-white); --color-btn-text: var(--c-black); }
+.btn--light:hover{ background: transparent; color: var(--c-white); border-color: var(--c-white); }
+.hero__content :focus-visible{ outline-color: var(--c-white); }
+
+.hero__content > *{ opacity: 0; transform: translateY(16px); animation: hero-rise var(--dur-slow) var(--ease-out) forwards; }
+.hero__content > :nth-child(2){ animation-delay: 120ms; }
+.hero__content > :nth-child(3){ animation-delay: 240ms; }
+
+@keyframes hero-rise{ to{ opacity: 1; transform: none; } }
+@keyframes hero-settle{ to{ transform: scale(1); } }
+
+@media (max-width: 599px){
+  .hero__frame{ min-height: 480px; --hero-overlay: 0.65; }
+  .hero__frame::after{ background: rgb(0 0 0 / calc(var(--hero-overlay) * 0.6)); }  /* narrow frame: even shade so text holds anywhere */
+  .hero__content{ gap: var(--space-md); }
+  .hero__actions, .hero__actions .btn{ width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{ animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
+}
+
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="site-header">
+  <div class="page-width site-header__top">
+    <a class="site-header__logo" href="#" aria-label="Wolds Furniture – home">
+      <img src="wolds-logo.webp" alt="Wolds Furniture" width="500" height="196">
+    </a>
+
+    <div class="site-header__utility">
+      <nav aria-label="Primary">
+        <ul class="site-header__links">
+          <li><a class="site-header__link" href="#">Case Studies</a></li>
+          <li><a class="site-header__link" href="#">How We Work</a></li>
+          <li><a class="site-header__link" href="#">About Us</a></li>
+          <li><a class="site-header__link" href="#">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a class="site-header__icon-btn site-header__mobile-only" href="tel:01904123456" aria-label="Call 01904 123 456">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11 11 0 0 0 7.2 7.2l1.4-2.1 4.2 1.6V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5Z"/></svg>
+      </a>
+
+      <a class="site-header__icon-btn" href="#" aria-label="Basket, 2 items">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M5 8h14l-1.2 12.5H6.2L5 8Z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>
+        <span class="site-header__count" aria-hidden="true">2</span>
+      </a>
+
+      <button class="site-header__icon-btn site-header__mobile-only" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+          <path class="menu-open-icon" d="M3 8h18M3 16h18"/>
+          <path class="menu-close-icon" d="M5.5 5.5l13 13M18.5 5.5l-13 13"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="site-header__sub">
+    <div class="page-width site-header__sub-inner">
+      <nav aria-label="Main">
+        <ul class="site-header__cats">
+          <li><a class="site-header__link" href="#">Kitchens</a></li>
+          <li><a class="site-header__link" href="#">Boot Rooms</a></li>
+          <li><a class="site-header__link" href="#">Dining</a></li>
+          <li><a class="site-header__link" href="#">Living</a></li>
+          <li><a class="site-header__link" href="#">Working</a></li>
+          <li><a class="site-header__link" href="#">Bedrooms</a></li>
+          <li><a class="site-header__link" href="#">Bathrooms</a></li>
+          <li><a class="site-header__link" href="#">Joinery</a></li>
+          <li><a class="site-header__link" href="#">Freestanding Furniture</a></li>
+        </ul>
+      </nav>
+      <a class="site-header__phone" href="tel:01904123456">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11 11 0 0 0 7.2 7.2l1.4-2.1 4.2 1.6V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5Z"/></svg>
+        01904 123 456
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile / tablet menu -->
+<div class="mobile-menu" id="mobile-menu" aria-label="Menu">
+  <div class="page-width mobile-menu__inner">
+    <div>
+      <p class="eyebrow mobile-menu__label">Rooms &amp; furniture</p>
+      <ul class="mobile-menu__list">
+        <li><a href="#">Kitchens</a></li>
+        <li><a href="#">Boot Rooms</a></li>
+        <li><a href="#">Dining</a></li>
+        <li><a href="#">Living</a></li>
+        <li><a href="#">Working</a></li>
+        <li><a href="#">Bedrooms</a></li>
+        <li><a href="#">Bathrooms</a></li>
+        <li><a href="#">Joinery</a></li>
+        <li><a href="#">Freestanding Furniture</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="eyebrow mobile-menu__label">Wolds Furniture</p>
+      <ul class="mobile-menu__list mobile-menu__list--small">
+        <li><a href="#">Case Studies</a></li>
+        <li><a href="#">How We Work</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <a class="site-header__phone" href="tel:01904123456">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11 11 0 0 0 7.2 7.2l1.4-2.1 4.2 1.6V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5Z"/></svg>
+      01904 123 456
+    </a>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ============ HOME HERO ============ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="page-width">
+    <div class="hero__frame">
+      <figure class="hero__media">
+        <!-- Shopify: image_tag with srcset; alt from image.alt; object-position from focal point -->
+        <img src="hero.jpg" srcset="hero-1200.jpg 1200w, hero.jpg 2400w" sizes="(min-width: 1920px) 1820px, 100vw" width="2400" height="1350" alt="Handmade painted kitchen with a sage green island, oak stools and exposed oak beams" fetchpriority="high" decoding="async">
+      </figure>
+
+      <div class="hero__content">
+        <h1 class="eyebrow" id="hero-title">Bespoke Furniture and Interiors</h1>
+        <h2 class="hero__heading">Handmade kitchens and interiors, made to be lived in for generations</h2>
+        <div class="hero__actions">
+          <a class="btn btn--light" href="#">
+            Start your project
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+{
+  /* Header: scrolled state */
+  const header = document.getElementById('site-header');
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* Header: mobile menu */
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const setMenu = (open) => {
+    menu.classList.toggle('is-open', open);
+    document.body.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (open) menu.querySelector('a').focus();
+  };
+  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+  menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setMenu(false); toggle.focus(); } });
+  toggle.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  window.matchMedia('(min-width: 1280px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+
+}
+</script>
+</body>
+</html>
